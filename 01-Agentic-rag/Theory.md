@@ -33,3 +33,6 @@ load_dotenv()
 
 from openai import OpenAI
 openai_client = OpenAI()
+
+# What is RAG
+RAG helps inject information that LLM doesn't have to give, information that will help it give better answers
