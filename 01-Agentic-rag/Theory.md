@@ -45,3 +45,17 @@ We'll use this code throughout the course, so let's put it into two reusable fil
 ingest.py - loading data and building the search index
 rag_helper.py - the RAG logic (search, prompt, LLM)
 Then in notebooks, we just import from these files and use them.
+
+# Data ingestion 
+
+we want to change the way we ingest data
+
+with minsearch loads data and builds the search index at startup, for a small data set is fine but if the data set grows it will become slow because minsearch is in memory. it has another problem that When you stop the process, the data disappears, so you re-index every time you restart. That's wasteful if indexing is slow or the data takes time to prepare. so we want persistent search
+
+So we separate ingestion from querying. One process writes the data to a persistent search index. Another process reads from it. The two run independently and only share the index between them.
+
+The index survives restarts, so we ingest once and query as often as we like. This is the ingestion step from data engineering. We move data from its source into a target system the application can use.
+
+![alt text](image.png)
+
+persistant_rag_ingest.ipynb
