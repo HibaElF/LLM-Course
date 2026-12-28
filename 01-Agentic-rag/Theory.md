@@ -94,9 +94,17 @@ An agent uses an LLM to decide which actions to take and in which order. Instead
 
 ## function calling
 
-1. make the call to LLM -- first call
+1. make the call to LLM -- first call -- we pay
 2. LLM decided to invoke search('params')
 3. we invoke the search, we have the results
-4. send the results back to the LLM (another call) -- second call
+4. send the results back to the LLM (another call) -- second call --we pay
 5. LLM processes the results
 6. LLM gives the answer
+
+in total we have 2 requests sent to the LLM
+
+## Agentic Loop
+
+In the previous lesson, we did function calling by hand. We sent a message and got back a function call. We ran it, sent the result back, and got the answer.
+
+That works for one function call. It breaks down when the model wants to search several times, or when the first search misses the answer. We don't know in advance how many calls the model will want. So we need a loop that keeps calling the model and running tools until it's done. An agent is exactly that.
