@@ -91,3 +91,12 @@ A fixed flow can't do any of this. Once we put the LLM in control, our system be
 An agent uses an LLM to decide which actions to take and in which order. Instead of a fixed flow, the LLM chooses what to do at each step.
 
 ![alt text](image-1.png)
+
+## function calling
+
+1. make the call to LLM -- first call
+2. LLM decided to invoke search('params')
+3. we invoke the search, we have the results
+4. send the results back to the LLM (another call) -- second call
+5. LLM processes the results
+6. LLM gives the answer
